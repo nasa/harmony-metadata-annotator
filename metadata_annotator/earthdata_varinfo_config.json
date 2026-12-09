@@ -16,7 +16,7 @@
   "Mission": {
     "SPL[1234].+": "SMAP",
     "V(NP|J1|J2)\\d{2}.*": "VIIRS",
-    "M[OY]D(10A1F?|29P1[DN])$": "MODIS"
+    "M[OY]D(10A1F?|10C1|29E1D|29P1[DN])$": "MODIS"
   },
   "ExcludedScienceVariables": [
     {
@@ -32,7 +32,7 @@
     {
       "Applicability": {
         "Mission": "MODIS",
-        "ShortNamePath": "(MOD10A1|MOD29P1D|MYD10A1F|MYD29P1N)$"
+        "ShortNamePath": "M[OY]D(10A1F?|10C1|29E1D|29P1[DN])$"
       },
       "VariablePattern": [
         "/HDFEOS INFORMATION$"
@@ -42,7 +42,7 @@
     {
       "Applicability": {
         "Mission": "VIIRS",
-        "ShortNamePath": "VJ110A1F$"
+        "ShortNamePath": "V(NP|J1|J2)(10A1F?|10C1|29P1D|30P1[DN])$"
       },
       "VariablePattern": [
         "/HDFEOS INFORMATION$"
@@ -1800,7 +1800,7 @@
     {
       "Applicability": {
         "Mission": "MODIS",
-        "ShortNamePath": "(MOD10A1|MOD29P1D|MYD10A1F|MYD29P1N)$",
+        "ShortNamePath": "M[OY]D(10A1F?|10C1|29E1D|29P1[DN])$",
         "VariablePattern": "/HDFEOS/GRIDS/[^/]+/(XDim|YDim)$"
       },
       "Attributes": [
@@ -1814,7 +1814,7 @@
     {
       "Applicability": {
         "Mission": "VIIRS",
-        "ShortNamePath": "VJ110A1F$",
+        "ShortNamePath": "V(NP|J1|J2)(10A1F?|10C1|29P1D|30P1[DN])$",
         "VariablePattern": "/HDFEOS/GRIDS/[^/]+/(XDim|YDim)$"
       },
       "Attributes": [
