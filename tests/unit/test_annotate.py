@@ -51,6 +51,45 @@ from metadata_annotator.exceptions import (
 
 MOD29P1D_GRID_PATH = '/HDFEOS/GRIDS/MOD_Grid_Seaice_1km'
 
+# MODIS and VIIRS collections with XDim and YDim pointing to upper-left pixel corners.
+CELL_CENTER_SHIFT_COLLECTIONS = [
+    'MOD10A1',
+    'MYD10A1',
+    'MOD10A1F',
+    'MYD10A1F',
+    'MOD10C1',
+    'MYD10C1',
+    'MOD29E1D',
+    'MYD29E1D',
+    'MOD29P1D',
+    'MYD29P1D',
+    'MOD29P1N',
+    'MYD29P1N',
+    'VNP10A1',
+    'VJ110A1',
+    'VJ210A1',
+    'VNP10A1F',
+    'VJ110A1F',
+    'VJ210A1F',
+    'VNP10C1',
+    'VJ110C1',
+    'VJ210C1',
+    'VNP29P1D',
+    'VJ129P1D',
+    'VJ229P1D',
+    'VNP30P1D',
+    'VJ130P1D',
+    'VJ230P1D',
+    'VNP30P1N',
+    'VJ130P1N',
+    'VJ230P1N',
+]
+
+# The VIIRS D1F collections only need the dimension scales fix.
+CELL_CENTER_CONFIGURATION_CASES = [
+    (short_name, True) for short_name in CELL_CENTER_SHIFT_COLLECTIONS
+] + [(short_name, False) for short_name in ['VNP10D1F', 'VJ110D1F', 'VJ210D1F']]
+
 
 def test_is_exact_path_is_exact():
     """Returns True when the input is a path with no regular expression syntax."""
@@ -908,18 +947,7 @@ def test_get_excluded_items(mocker):
     ]
 
 
-@pytest.mark.parametrize(
-    'short_name, expected',
-    [
-        ('MOD10A1', True),
-        ('MOD29P1D', True),
-        ('MYD10A1F', True),
-        ('MYD29P1N', True),
-        ('VJ110A1F', True),
-        ('MOD10A1F', False),
-        ('VJ110D1F', False),
-    ],
-)
+@pytest.mark.parametrize('short_name, expected', CELL_CENTER_CONFIGURATION_CASES)
 def test_hdfeos_information_exclusion_configuration(
     sample_netcdf4_file, short_name, expected
 ):
@@ -932,6 +960,24 @@ def test_hdfeos_information_exclusion_configuration(
 
     excluded = granule_varinfo.is_excluded_science_variable('/HDFEOS INFORMATION')
     assert excluded is expected
+
+
+@pytest.mark.parametrize('short_name, expected', CELL_CENTER_CONFIGURATION_CASES)
+def test_shift_to_cell_centers_configuration(sample_netcdf4_file, short_name, expected):
+    """XDim and YDim of every grid are tagged only for the affected collections."""
+    granule_varinfo = VarInfoFromNetCDF4(
+        sample_netcdf4_file,
+        short_name=short_name,
+        config_file='metadata_annotator/earthdata_varinfo_config.json',
+    )
+
+    tagged_patterns = {
+        pattern
+        for pattern, attributes in granule_varinfo.cf_config.metadata_overrides.items()
+        if attributes.get('_*shift_to_cell_centers') == 'true'
+    }
+    expected_patterns = {'/HDFEOS/GRIDS/[^/]+/(XDim|YDim)$'} if expected else set()
+    assert tagged_patterns == expected_patterns
 
 
 def test_annotate_granule_deletes_hdfeos_information(temp_dir, temp_output_file_path):
