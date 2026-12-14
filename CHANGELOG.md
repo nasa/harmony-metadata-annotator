@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.11.0] - 2026-12-09
+
+### Changed
+
+- Extends the shift of `XDim` and `YDim` to cell centers (DAS-2563) to 25 more collections:
+  - MODIS v7: MYD10A1, MOD10A1F, MOD10C1, MYD10C1, MOD29E1D, MYD29E1D, MYD29P1D and MOD29P1N.
+  - VIIRS: VNP10A1, VJ110A1, VJ210A1, VNP10A1F, VJ210A1F, VNP10C1, VJ110C1, VJ210C1, VNP29P1D,
+    VJ129P1D, VJ229P1D, VNP30P1D, VJ130P1D, VJ230P1D, VNP30P1N, VJ130P1N and VJ230P1N.
+
 ## [v1.10.0] - 2026-11-19
 
 ### Added
@@ -179,6 +188,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   for a variable as specified via an `earthdata-varinfo` configuration file.
 - Initial repository setup with utility scripts and Dockerfiles.
 
+[v1.11.0]: https://github.com/nasa/harmony-metadata-annotator/releases/tag/1.11.0
 [v1.10.0]: https://github.com/nasa/harmony-metadata-annotator/releases/tag/1.10.0
 [v1.9.0]: https://github.com/nasa/harmony-metadata-annotator/releases/tag/1.9.0
 [v1.8.1]: https://github.com/nasa/harmony-metadata-annotator/releases/tag/1.8.1
